@@ -1,0 +1,27 @@
+# Dépendances
+/vendor/
+/node_modules/
+
+# Configuration confidentielle
+/config/database.php
+/.env
+/.env.*
+!/.env.example
+
+# Cache PHPUnit
+/.phpunit.cache/
+/.phpunit.result.cache
+
+# Cache PHPStan
+/.phpstan.cache/
+
+# Journaux
+*.log
+
+# Configuration des éditeurs
+/.vscode/
+/.idea/
+
+# Fichiers système
+.DS_Store
+Thumbs.db

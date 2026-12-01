@@ -1,0 +1,18 @@
+TOUCHE PAS AU KLAXON — Modèle logique de données (MLD)
+
+EMPLOYES(id, nom, prenom, telephone, email, mot_de_passe, role)
+AGENCES(id, ville)
+TRAJETS(id, #employe_id, #agence_depart_id, #agence_arrivee_id, date_depart, date_arrivee, places_totales, places_disponibles)
+
+Clés primaires : id dans chacune des trois relations.
+Clés étrangères (#) :
+- TRAJETS.employe_id -> EMPLOYES.id
+- TRAJETS.agence_depart_id -> AGENCES.id
+- TRAJETS.agence_arrivee_id -> AGENCES.id
+
+Contraintes : tous les attributs sont obligatoires ; EMPLOYES.email et AGENCES.ville sont uniques.
+Les trois clés étrangères utilisent ON DELETE RESTRICT.
+Le rôle est utilisateur ou admin (utilisateur par défaut).
+Les agences de départ et d’arrivée sont différentes.
+La date d’arrivée est postérieure à la date de départ.
+places_totales > 0 ; 0 <= places_disponibles <= places_totales.
